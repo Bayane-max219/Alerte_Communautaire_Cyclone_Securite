@@ -1,0 +1,122 @@
+<section class="landing-page">
+  <div class="landing-hero">
+    <div class="hero-copy">
+      <h1>ALERTE COMMUNAUTAIRE EN TEMPS RÉEL</h1>
+      <p>
+        Visualisez en temps réel les alertes météo, inondations et sécurité
+        publiées par la communauté et les autorités.
+      </p>
+
+      <div class="hero-tags">
+        <span class="hero-tag hero-tag-cyclone">Cyclones & vents violents</span>
+        <span class="hero-tag hero-tag-pluie">Pluies intenses & inondations</span>
+        <span class="hero-tag hero-tag-securite">Vigilance communautaire</span>
+      </div>
+    </div>
+
+    <div class="hero-status">
+      <div class="status-card">
+        <h2>Situation générale</h2>
+        <p>Suivez les alertes validées par les contributeurs de confiance.</p>
+
+        <div class="status-metrics">
+          <div>
+            <span class="metric-label">Alertes actives</span>
+            <span class="metric-value">{{ alerts().length }}</span>
+          </div>
+          <div>
+            <span class="metric-label">Zones couvertes</span>
+            <span class="metric-value">{{ zones().length }}</span>
+          </div>
+        </div>
+
+        <span class="status-pill">Flux de données en temps quasi réel</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters-block">
+    <div class="filters-header">
+      <h2>Filtrer les alertes</h2>
+      <p>Ajustez les filtres pour ne voir que les alertes qui vous concernent.</p>
+    </div>
+
+    <div class="filters-row">
+      <div class="field">
+        <label class="field-label">Type d'alerte</label>
+        <select [(ngModel)]="selectedType" (change)="onFiltersChange()">
+          <option [ngValue]="null">Tous les types</option>
+          <option value="CYCLONE">Cyclone / vents violents</option>
+          <option value="PLUIE">Pluies intenses</option>
+          <option value="INONDATION">Inondation</option>
+          <option value="SECURITE">Sécurité / incidents</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Niveau</label>
+        <select [(ngModel)]="selectedLevel" (change)="onFiltersChange()">
+          <option [ngValue]="null">Tous les niveaux</option>
+          <option value="INFORMATION">Information</option>
+          <option value="VIGILANCE">Vigilance</option>
+          <option value="DANGER">Danger</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Zone</label>
+        <select [(ngModel)]="selectedZoneId" (change)="onFiltersChange()">
+          <option [ngValue]="null">Toutes les zones</option>
+          <option *ngFor="let z of zones()" [ngValue]="z.id">
+            {{ z.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="alerts-section">
+    <div *ngIf="loading()" class="loading-panel">
+      Chargement des alertes en cours...
+    </div>
+
+    <div *ngIf="!loading() && alerts().length === 0" class="empty-state">
+      Aucune alerte publique disponible pour le moment avec ces filtres.
+    </div>
+
+    <div *ngIf="!loading() && alerts().length > 0" class="alerts-list">
+      <article class="alert-card" *ngFor="let a of alerts()">
+        <header class="alert-header">
+          <div class="alert-badges">
+            <span class="badge badge-type">{{ a.type }}</span>
+            <span
+              class="badge badge-level"
+              [ngClass]="{
+                'level-information': a.level === 'INFORMATION',
+                'level-vigilance': a.level === 'VIGILANCE',
+                'level-danger': a.level === 'DANGER'
+              }"
+            >
+              {{ a.level }}
+            </span>
+          </div>
+          <span class="alert-date">
+            {{ a.created_at | date: 'short' }}
+          </span>
+        </header>
+
+        <p class="alert-description">
+          {{ a.description }}
+        </p>
+
+        <p class="alert-meta">
+          {{ a.zone_name }} · {{ a.zone_type }}
+        </p>
+
+        <a class="alert-link" [routerLink]="['/alerts', a.id]">
+          Voir le détail de l'alerte
+        </a>
+      </article>
+    </div>
+  </div>
+</section>

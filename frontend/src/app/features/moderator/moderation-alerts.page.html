@@ -1,0 +1,56 @@
+<section class="moderator-dashboard">
+  <header class="dashboard-header">
+    <div class="dashboard-title">
+      <h1>Tableau de mod&eacute;ration</h1>
+      <p>
+        Validez ou rejetez les alertes communautaires en attente de d&eacute;cision
+        pour garantir une information fiable &agrave; l&apos;&eacute;chelle nationale.
+      </p>
+    </div>
+
+    <div class="dashboard-metrics">
+      <div class="metric">
+        <span class="metric-label">Alertes en attente</span>
+        <span class="metric-value">{{ alerts().length }}</span>
+      </div>
+      <div class="metric metric-secondary">
+        <span class="metric-label">Derni&egrave;re mise &agrave; jour</span>
+        <span class="metric-value-small">Temps r&eacute;el</span>
+      </div>
+    </div>
+  </header>
+
+  <div *ngIf="loading()" class="loading-panel">Chargement des alertes en attente...</div>
+
+  <section class="alerts-grid" *ngIf="!loading()">
+    <article class="alert-card" *ngFor="let a of alerts()">
+      <header class="alert-header">
+        <div class="alert-badges">
+          <span class="badge badge-type type-{{ a.type | lowercase }}">{{ a.type }}</span>
+          <span class="badge badge-level level-{{ a.level | lowercase }}">{{ a.level }}</span>
+        </div>
+        <span class="alert-zone">{{ a.zone_name }}</span>
+      </header>
+
+      <p class="alert-description">{{ a.description }}</p>
+
+      <p class="alert-meta">
+        Re&ccedil;ue le
+        <strong>{{ a.created_at | date: 'short' }}</strong>
+      </p>
+
+      <div class="alert-actions">
+        <button type="button" class="btn btn-outline" (click)="review(a.id, 'REJETEE')">
+          Rejeter
+        </button>
+        <button type="button" class="btn btn-primary" (click)="review(a.id, 'VALIDEE')">
+          Valider
+        </button>
+      </div>
+    </article>
+
+    <p *ngIf="alerts().length === 0" class="empty-state">
+      Aucune alerte n&apos;est actuellement en attente de mod&eacute;ration.
+    </p>
+  </section>
+</section>

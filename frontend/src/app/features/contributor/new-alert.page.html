@@ -1,0 +1,43 @@
+<section class="page">
+  <h1>{{ isEdit ? 'Modifier une alerte' : 'Nouvelle alerte' }}</h1>
+
+  <form (ngSubmit)="onSubmit()">
+    <label>
+      Type
+      <select [(ngModel)]="type" name="type">
+        <option value="CYCLONE">Cyclone</option>
+        <option value="PLUIE">Pluie</option>
+        <option value="INONDATION">Inondation</option>
+        <option value="SECURITE">Sécurité</option>
+      </select>
+    </label>
+
+    <label>
+      Niveau
+      <select [(ngModel)]="level" name="level">
+        <option value="INFORMATION">Information</option>
+        <option value="VIGILANCE">Vigilance</option>
+        <option value="DANGER">Danger</option>
+      </select>
+    </label>
+
+    <label>
+      Zone
+      <select [(ngModel)]="zone_id" name="zone_id">
+        <option [ngValue]="null">Choisir une zone</option>
+        <option *ngFor="let z of zones" [ngValue]="z.id">{{ z.name }}</option>
+      </select>
+    </label>
+
+    <label>
+      Description
+      <textarea [(ngModel)]="description" name="description" rows="4"></textarea>
+    </label>
+
+    <button type="submit" [disabled]="loading">
+      {{ isEdit ? "Mettre à jour l'alerte" : "Envoyer l'alerte" }}
+    </button>
+
+    <p *ngIf="error" class="error">{{ error }}</p>
+  </form>
+</section>

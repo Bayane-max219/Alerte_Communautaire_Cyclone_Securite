@@ -1,0 +1,91 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --color-primary: #f57c00; /* Orange - alerte */
+  --color-danger: #d32f2f;  /* Rouge - danger */
+  --color-accent: #1e3a5f;  /* Bleu foncé - confiance */
+  --color-bg: #0f172a;
+  --color-bg-alt: #111827;
+  --color-surface: #ffffff;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.45);
+  --radius-lg: 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+  color: #f9fafb;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+}
+
+:root {
+  --color-primary: #f57c00; /* Orange - alerte */
+  --color-danger: #d32f2f;  /* Rouge - danger */
+  --color-accent: #1e3a5f;  /* Bleu foncé - confiance */
+  --color-bg: #0f172a;
+  --color-bg-alt: #111827;
+  --color-surface: #ffffff;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.45);
+  --radius-lg: 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+  color: #f9fafb;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+}

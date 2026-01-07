@@ -1,0 +1,264 @@
+.landing-page {
+  padding: 1.75rem 2rem 2.25rem;
+  color: #f9fafb;
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+  gap: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.hero-copy h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-copy p {
+  margin: 0 0 1rem;
+  max-width: 34rem;
+  font-size: 0.96rem;
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hero-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+.hero-tag-cyclone {
+  border-color: var(--color-danger);
+}
+
+.hero-tag-pluie {
+  border-color: var(--color-primary);
+}
+
+.hero-tag-securite {
+  border-color: var(--color-accent);
+}
+
+.hero-status .status-card {
+  background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.12) 0, rgba(15, 23, 42, 0.98) 58%),
+    rgba(15, 23, 42, 0.96);
+  border-radius: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  box-shadow: var(--shadow-soft);
+}
+
+.status-card h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.status-card p {
+  margin: 0 0 0.9rem;
+  font-size: 0.82rem;
+  color: rgba(209, 213, 219, 0.9);
+}
+
+.status-metrics {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.metric-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.metric-value {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(56, 189, 248, 0.12);
+  color: #e0f2fe;
+}
+
+.filters-block {
+  margin-bottom: 1.5rem;
+}
+
+.filters-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.filters-header p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 180px;
+}
+
+.field-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.field select {
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background-color: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+  font-size: 0.85rem;
+}
+
+.alerts-section {
+  margin-top: 0.5rem;
+}
+
+.loading-panel {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px dashed rgba(148, 163, 184, 0.7);
+  font-size: 0.85rem;
+  color: rgba(209, 213, 219, 0.9);
+}
+
+.alerts-list {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.alert-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.99));
+  border-radius: 1rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid rgba(31, 41, 55, 0.9);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.alert-badges {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge-type {
+  background: rgba(59, 130, 246, 0.16);
+  color: #bfdbfe;
+}
+
+.badge-level.level-information {
+  background-color: rgba(59, 130, 246, 0.16);
+  color: #bfdbfe;
+}
+
+.badge-level.level-vigilance {
+  background-color: rgba(250, 204, 21, 0.18);
+  color: #fef9c3;
+}
+
+.badge-level.level-danger {
+  background-color: rgba(248, 113, 113, 0.22);
+  color: #fee2e2;
+}
+
+.alert-date {
+  font-size: 0.72rem;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.alert-description {
+  margin: 0.4rem 0 0.45rem;
+  font-size: 0.9rem;
+}
+
+.alert-meta {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: rgba(156, 163, 175, 0.95);
+}
+
+.alert-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #fee2e2;
+}
+
+.empty-state {
+  font-size: 0.85rem;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+@media (max-width: 900px) {
+  .landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-page {
+    padding-inline: 1.1rem;
+  }
+
+  .status-metrics {
+    flex-direction: column;
+  }
+}

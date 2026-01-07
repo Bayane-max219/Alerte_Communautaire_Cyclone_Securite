@@ -1,0 +1,17 @@
+<section class="page" *ngIf="alert() as a">
+  <h1>Détail de l'alerte</h1>
+
+  <p>
+    <span class="badge type">{{ a.type }}</span>
+    <span class="badge level">{{ a.level }}</span>
+  </p>
+
+  <p><strong>Zone :</strong> {{ a.zone_name }}</p>
+  <p><strong>Description :</strong></p>
+  <p>{{ a.description }}</p>
+
+  <p class="meta">Créée le {{ a.created_at | date: 'short' }}</p>
+</section>
+
+<p *ngIf="loading()">Chargement...</p>
+<p *ngIf="!loading() && !alert()">Alerte introuvable.</p>

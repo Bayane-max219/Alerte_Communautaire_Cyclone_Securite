@@ -1,0 +1,437 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- Shell principal de l'application Alerte Communautaire Cyclone / Sécurité -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<style>
+  :host {
+    --bright-blue: oklch(51.01% 0.274 263.83);
+    --electric-violet: oklch(53.18% 0.28 296.97);
+    --french-violet: oklch(47.66% 0.246 305.88);
+    --vivid-pink: oklch(69.02% 0.277 332.77);
+    --hot-red: oklch(61.42% 0.238 15.34);
+    --orange-red: oklch(63.32% 0.24 31.68);
+
+    --gray-900: oklch(19.37% 0.006 300.98);
+    --gray-700: oklch(36.98% 0.014 302.71);
+    --gray-400: oklch(70.9% 0.015 304.04);
+
+    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
+      180deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
+      90deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+    --pill-accent: var(--bright-blue);
+
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol";
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 {
+    font-size: 3.125rem;
+    color: var(--gray-900);
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: -0.125rem;
+    margin: 0;
+    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol";
+  }
+
+  p {
+    margin: 0;
+    color: var(--gray-700);
+  }
+
+  main {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-sizing: inherit;
+    position: relative;
+  }
+
+  .angular-logo {
+    max-width: 9.2rem;
+  }
+
+  .content {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  .content h1 {
+    margin-top: 1.75rem;
+  }
+
+  .content p {
+    margin-top: 1.5rem;
+  }
+
+  .divider {
+    width: 1px;
+    background: var(--red-to-pink-to-purple-vertical-gradient);
+    margin-inline: 0.5rem;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    --pill-accent: var(--bright-blue);
+    background: color-mix(in srgb, var(--pill-accent) 5%, transparent);
+    color: var(--pill-accent);
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    border-radius: 2.75rem;
+    border: 0;
+    transition: background 0.3s ease;
+    font-family: var(--inter-font);
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.4rem;
+    letter-spacing: -0.00875rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .pill:hover {
+    background: color-mix(in srgb, var(--pill-accent) 15%, transparent);
+  }
+
+  .pill-group .pill:nth-child(6n + 1) {
+    --pill-accent: var(--bright-blue);
+  }
+  .pill-group .pill:nth-child(6n + 2) {
+    --pill-accent: var(--electric-violet);
+  }
+  .pill-group .pill:nth-child(6n + 3) {
+    --pill-accent: var(--french-violet);
+  }
+
+  .pill-group .pill:nth-child(6n + 4),
+  .pill-group .pill:nth-child(6n + 5),
+  .pill-group .pill:nth-child(6n + 6) {
+    --pill-accent: var(--hot-red);
+  }
+
+  .pill-group svg {
+    margin-inline-start: 0.25rem;
+  }
+
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.73rem;
+    margin-top: 1.5rem;
+  }
+
+  .social-links path {
+    transition: fill 0.3s ease;
+    fill: var(--gray-400);
+  }
+
+  .social-links a:hover svg path {
+    fill: var(--gray-900);
+  }
+
+  @media screen and (max-width: 650px) {
+    .content {
+      flex-direction: column;
+      width: max-content;
+    }
+
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: var(--red-to-pink-to-purple-horizontal-gradient);
+      margin-block: 1.5rem;
+    }
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .app-header {
+    background-color: var(--gray-900);
+    color: var(--gray-400);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .brand-logo {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: var(--bright-blue);
+    color: var(--gray-900);
+  }
+
+  .brand-logo-mark {
+    font-size: 1.5rem;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-text h1 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  .brand-text p {
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .main-nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .main-nav a {
+    color: var(--gray-400);
+    text-decoration: none;
+  }
+
+  .main-nav a:hover {
+    color: var(--gray-900);
+  }
+
+  .main-nav a.active {
+    color: var(--bright-blue);
+  }
+
+  .app-main {
+    display: flex;
+    flex: 1;
+    padding: 1rem;
+  }
+
+  .app-panel {
+    flex: 1;
+    padding: 1rem;
+    background-color: var(--gray-900);
+    color: var(--gray-400);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.1);
+  }
+
+  .app-aside {
+    width: 20rem;
+    padding: 1rem;
+    margin-left: 1rem;
+    background-color: var(--gray-900);
+    color: var(--gray-400);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.1);
+  }
+
+  .aside-card {
+    background-color: var(--gray-700);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .aside-card h2 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  .aside-card p {
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .level-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .level-badge.danger {
+    background-color: var(--hot-red);
+    color: var(--gray-900);
+  }
+
+  .level-badge.vigilance {
+    background-color: var(--orange-red);
+    color: var(--gray-900);
+  }
+
+  .level-badge.information {
+    background-color: var(--bright-blue);
+    color: var(--gray-900);
+  }
+
+  .aside-credit {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+  }
+
+  .aside-credit a {
+    text-decoration: none;
+    color: var(--bright-blue);
+  }
+
+  .app-footer {
+    background-color: var(--gray-900);
+    color: var(--gray-400);
+    padding: 1rem;
+    text-align: center;
+  }
+</style>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">
+        <span class="brand-logo-mark">!</span>
+      </div>
+      <div class="brand-text">
+        <h1>Alerte Communautaire Madagascar</h1>
+        <p>Plateforme nationale d'alerte Cyclone &amp; Sécurité en temps réel</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Alertes publiques
+      </a>
+
+      <a
+        *ngIf="isLoggedIn && (userRole === 'CONTRIBUTEUR' || userRole === 'MODERATEUR' || userRole === 'ADMIN')"
+        routerLink="/contributor/alerts"
+        routerLinkActive="active"
+      >
+        Mes alertes
+      </a>
+
+      <a
+        *ngIf="isLoggedIn && (userRole === 'MODERATEUR' || userRole === 'ADMIN')"
+        routerLink="/moderator"
+        routerLinkActive="active"
+      >
+        Tableau modérateur
+      </a>
+
+      <a
+        *ngIf="isLoggedIn && userRole === 'ADMIN'"
+        routerLink="/admin"
+        routerLinkActive="active"
+      >
+        Administration
+      </a>
+
+      <a
+        *ngIf="!isLoggedIn"
+        routerLink="/login"
+        routerLinkActive="active"
+        class="nav-cta"
+      >
+        Connexion
+      </a>
+
+      <button
+        *ngIf="isLoggedIn"
+        type="button"
+        class="nav-cta"
+        (click)="onLogout()"
+      >
+        Déconnexion
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section class="app-panel">
+      <router-outlet />
+    </section>
+
+    <aside class="app-aside" aria-label="Informations visuelles sur les risques">
+      <div class="aside-card cyclone">
+        <h2>Cyclones &amp; vents violents</h2>
+        <p>Suivi renforcé des systèmes tropicaux au large des côtes malgaches.</p>
+        <span class="level-badge danger">Priorité nationale</span>
+      </div>
+
+      <div class="aside-card pluie">
+        <h2>Pluies intenses &amp; inondations</h2>
+        <p>Vigilance crues soudaines, glissements de terrain et coupures de routes.</p>
+        <span class="level-badge vigilance">Vigilance accrue</span>
+      </div>
+
+      <div class="aside-card communaute">
+        <h2>Vigilance communautaire</h2>
+        <p>Les habitants, les communes et les ONG publient et confirment les alertes.</p>
+        <span class="level-badge information">Participation citoyenne</span>
+      </div>
+
+      <div class="aside-credit">
+        <p>
+          Illustrations recommandées :
+          <a href="https://unsplash.com/photos/aerial-view-photography-of-seashore-1K8pIbIrhkQ" target="_blank" rel="noopener">Cyclone - Unsplash</a>,
+          <a href="https://www.pexels.com/photo/flooded-street-5874833/" target="_blank" rel="noopener">Inondation - Pexels</a>
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      &copy; {{ currentYear }} Plateforme Alerte Communautaire Madagascar · Projet éducatif / démonstration.
+    </p>
+  </footer>
+</div>

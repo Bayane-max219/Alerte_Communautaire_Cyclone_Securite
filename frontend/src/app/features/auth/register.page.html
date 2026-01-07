@@ -1,0 +1,66 @@
+<section class="auth-layout">
+  <div class="auth-hero">
+    <h1>Cr&eacute;er un compte contributeur</h1>
+    <p>
+      En vous inscrivant comme contributeur, vous pouvez signaler des alertes locales (cyclone, pluies,
+      s&eacute;curit&eacute;) et renforcer la vigilance communautaire &agrave; Madagascar.
+    </p>
+
+    <ul class="auth-highlights">
+      <li>Compte contributeur pour publier des alertes v&eacute;rifi&eacute;es</li>
+      <li>Vos alertes sont visibles publiquement une fois valid&eacute;es</li>
+      <li>Activation et gestion des r&ocirc;les par les mod&eacute;rateurs / admin</li>
+    </ul>
+  </div>
+
+  <div class="auth-card">
+    <h2>Inscription</h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <label class="field">
+        <span class="field-label">Nom complet</span>
+        <input
+          type="text"
+          [(ngModel)]="name"
+          name="name"
+          required
+          placeholder="Nom et pr&eacute;nom"
+        />
+      </label>
+
+      <label class="field">
+        <span class="field-label">Email</span>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          placeholder="votre.email@exemple.mg"
+        />
+      </label>
+
+      <label class="field">
+        <span class="field-label">Mot de passe</span>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          placeholder="********"
+        />
+      </label>
+
+      <button type="submit" class="auth-button" [disabled]="loading">
+        <span *ngIf="!loading">Cr&eacute;er un compte</span>
+        <span *ngIf="loading">Cr&eacute;ation en cours...</span>
+      </button>
+
+      <p *ngIf="error" class="error">{{ error }}</p>
+    </form>
+
+    <p class="auth-switch">
+      Vous avez d&eacute;j&agrave; un compte ?
+      <a routerLink="/login">Revenir &agrave; la connexion</a>
+    </p>
+  </div>
+</section>

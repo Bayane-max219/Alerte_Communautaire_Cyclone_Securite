@@ -1,0 +1,32 @@
+<section class="page">
+  <h1>Mes alertes</h1>
+
+  <a routerLink="/contributor/alerts/new">+ Nouvelle alerte</a>
+
+  <div *ngIf="loading()">Chargement...</div>
+
+  <ul *ngIf="!loading()">
+    <li *ngFor="let a of alerts()">
+      <div class="alert-main">
+        <div class="alert-info">
+          <strong>{{ a.type }} - {{ a.level }}</strong>
+          <span> · {{ a.zone_name }}</span>
+          <span> · {{ a.status }}</span>
+          <span> · {{ a.created_at | date: 'short' }}</span>
+        </div>
+        <div class="alert-actions">
+          <button type="button" (click)="editAlert(a)">Modifier</button>
+          <button type="button" (click)="deleteAlert(a)">Supprimer</button>
+          <button
+            type="button"
+            [disabled]="a.status !== 'EN_ATTENTE'"
+            (click)="validateAlert(a)"
+          >
+            Valider
+          </button>
+        </div>
+      </div>
+    </li>
+    <li *ngIf="alerts().length === 0">Aucune alerte signalée pour le moment.</li>
+  </ul>
+</section>

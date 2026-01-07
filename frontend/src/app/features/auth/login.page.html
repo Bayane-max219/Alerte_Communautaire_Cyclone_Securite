@@ -1,0 +1,55 @@
+<section class="auth-layout">
+  <div class="auth-hero">
+    <h1>Acc&egrave;s s&eacute;curis&eacute; &agrave; la plateforme</h1>
+    <p>
+      Connectez-vous pour publier, valider et suivre les alertes communautaires
+      Cyclone / S&eacute;curit&eacute; sur tout le territoire malgache.
+    </p>
+
+    <ul class="auth-highlights">
+      <li>Authentification prot&eacute;g&eacute;e par jetons JWT</li>
+      <li>Tra&ccedil;abilit&eacute; des actions mod&eacute;rateur et admin</li>
+      <li>Coordination entre communes, ONG et citoyens</li>
+    </ul>
+  </div>
+
+  <div class="auth-card">
+    <h2>Connexion</h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <label class="field">
+        <span class="field-label">Email professionnel</span>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          placeholder="prenom.nom@domaine.mg"
+        />
+      </label>
+
+      <label class="field">
+        <span class="field-label">Mot de passe</span>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          placeholder="********"
+        />
+      </label>
+
+      <button type="submit" class="auth-button" [disabled]="loading">
+        <span *ngIf="!loading">Se connecter</span>
+        <span *ngIf="loading">Connexion en cours...</span>
+      </button>
+
+      <p *ngIf="error" class="error">{{ error }}</p>
+    </form>
+
+    <p class="auth-switch">
+      Pas encore de compte ?
+      <a routerLink="/register">Cr&eacute;er un compte contributeur</a>
+    </p>
+  </div>
+</section>

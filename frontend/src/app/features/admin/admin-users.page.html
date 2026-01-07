@@ -1,0 +1,48 @@
+<section class="admin-users">
+  <header class="admin-header">
+    <div class="admin-title">
+      <h1>Gestion des utilisateurs</h1>
+      <p>
+        Administration centrale des comptes citoyens, contributeurs, mod&eacute;rateurs et
+        administrateurs de la plateforme d&apos;alerte.
+      </p>
+    </div>
+  </header>
+
+  <div *ngIf="loading()" class="loading-panel">Chargement des utilisateurs...</div>
+
+  <section class="admin-table-wrapper" *ngIf="!loading()">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>R&ocirc;le</th>
+          <th>Actif</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users()">
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <select [ngModel]="u.role" (ngModelChange)="changeRole(u, $event)">
+              <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+            </select>
+          </td>
+          <td>
+            <span class="status-pill" [class.status-active]="u.is_active" [class.status-inactive]="!u.is_active">
+              {{ u.is_active ? 'Oui' : 'Non' }}
+            </span>
+          </td>
+          <td>
+            <button class="btn-toggle" (click)="toggleActive(u)">
+              {{ u.is_active ? 'D&eacute;sactiver' : 'Activer' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</section>
