@@ -11,23 +11,23 @@ Les captures se trouvent dans le dossier `screenshoots/` a la racine du projet.
 
 1. **Page publique d accueil (citoyen)**  
    Apercu des alertes publiques, filtres par type / niveau / zone.  
-   `screenshoots/01-Public.png`
+   ![Page publique - alertes citoyen](screenshoots/01-Public.png)
 
 2. **Inscription contributeur**  
    Formulaire de creation de compte contributeur (citoyen sans compte reste sur la page publique).  
-   `screenshoots/02-Inscription.png`
+   ![Inscription contributeur](screenshoots/02-Inscription.png)
 
 3. **Connexion contributeur**  
    Formulaire de login protege par JWT pour acceder a l espace contributeur.  
-   `screenshoots/03-Connexion.png`
+   ![Connexion contributeur](screenshoots/03-Connexion.png)
 
 4. **Liste des alertes (contributeur)**  
    Tableau des alertes creees, avec statut, zone, type et actions (modifier, supprimer, etc.).  
-   `screenshoots/04-Alertes.png`
+   ![Liste des alertes contributeur](screenshoots/04-Alertes.png)
 
 5. **Formulaire nouvelle alerte**  
    Creation ou edition d une alerte (type, niveau, zone, description).  
-   `screenshoots/05-Formulaire_Ajout_Alert.png`
+   ![Formulaire nouvelle alerte](screenshoots/05-Formulaire_Ajout_Alert.png)
 
 ---
 
